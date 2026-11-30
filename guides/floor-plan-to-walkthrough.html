@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8ff">
+<meta name="color-scheme" content="light">
+<title>Turn a floor plan into a 3D walkthrough · Sherlyn</title>
+<meta name="description" content="Build a 3D house in Blender and turn it into a walkthrough using Claude, Higgsfield MCP and Seedance 2.5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=interactions-20261031">
+<link rel="stylesheet" href="../guide-examples.css?v=1">
+<style>
+  .walkthrough-media video, .walkthrough-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .walkthrough-media figure { margin: 0; }
+  .walkthrough-media figcaption { margin-top: 6px; font-size: .9rem; }
+  .walkthrough-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 16px 0; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap nav-shell">
+    <nav aria-label="Main navigation">
+      <a href="../index.html" class="brand"><span class="avatar avatar-photo"><img src="../profile.jpg" alt="" width="36" height="36"></span>Sherlyn Heon</a>
+      <div class="links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../learn.html">AI Vibe</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap" id="main">
+    <article class="article hermes-guide">
+      <a href="../index.html#guides" class="back">← All guides</a>
+      <div class="tags"><span class="chip">Creator tools</span><span class="chip">Claude + Blender + Higgsfield</span></div>
+      <h1>Turn a floor plan into a 3D walkthrough</h1>
+      <p class="lede">Build the layout in Blender, draw the route you want to walk, and use that camera move to guide a finished video in Seedance 2.5.</p>
+
+      <section class="walkthrough-media" aria-labelledby="result">
+        <h2 id="result">Watch the finished walkthrough</h2>
+        <video controls playsinline preload="none" poster="../downloads/floor-plan-to-walkthrough/still-start.webp" aria-label="Finished Seedance 2.5 walkthrough from the entry hall to the study"><source src="../downloads/floor-plan-to-walkthrough/finished-walkthrough.mp4" type="video/mp4"><a href="../downloads/floor-plan-to-walkthrough/finished-walkthrough.mp4">Download video</a></video>
+        <p>The example follows a 4.1 m route from the entry hall to the study in a single 12-second shot.</p>
+      </section>
+      <p><a class="btn btn-accent" href="https://higgsfield.ai/s/higgsfield-x-claude-cyber-monday-sherlynheon-bvKKpi">Open Higgsfield MCP for Claude ↗</a></p>
+
+      <h2>Before you start</h2>
+      <p>Use a clear PNG or JPG of a single-floor plan and one known measurement so Blender can work in metres. You’ll also need Blender, Claude, and a Higgsfield account with access to Seedance 2.5. Use your own floor plan or <a class="inline" href="../downloads/floor-plan-to-walkthrough/floor-plan.png" download>download the example floor plan</a>.</p>
+      <p>In Claude, go to <strong>Customize → Connectors</strong>, add the custom web connector <code>https://mcp.higgsfield.ai/mcp</code>, and sign in. Enable Higgsfield in your chat and ask Claude to check your Higgsfield credit balance. Keep using that chat through all four steps. <a class="inline" href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent">Higgsfield setup instructions</a></p>
+      <div class="note">If Claude can’t run Blender in your setup, ask for a Blender Python script. In Blender, open the Scripting workspace, paste the script into a new text block, review it and click Run Script. Save the resulting files and bring the previews back into the same Claude chat.</div>
+
+      <h2 id="model">1. Build the real model</h2>
+      <p>Attach the clean floor plan in Claude and give it one known dimension, such as the full exterior width. Start with a simple model so you can check the layout from above.</p>
+      <div class="code"><pre>Rebuild this floor plan in Blender at real scale. The known measurement is [dimension and where it is measured on the plan]. Model the floor, exterior and interior walls, doors and windows. Keep the ceiling hidden in the top-down preview. Preserve the room proportions and doorway positions. Ask me about any unclear opening or dimension before building.
+
+Return a .blend file and an orthographic top-down PNG with the walls and openings visible. If Blender execution is unavailable, return a Python script that builds the scene and renders the PNG when I run it locally. Tell me where it saves the outputs.</pre><button class="copy" type="button" aria-label="Copy Blender modelling prompt">Copy</button></div>
+      <p><strong>Check before moving on.</strong> Compare the PNG with the plan. Look for missing doors, gaps in the wrong walls, or windows on the wrong side.</p>
+
+      <div class="walkthrough-media walkthrough-pair">
+        <figure><a href="../downloads/floor-plan-to-walkthrough/floor-plan.png"><img src="../downloads/floor-plan-to-walkthrough/floor-plan.png" alt="Floor plan with room names and doorway locations" loading="lazy"></a><figcaption>Original floor plan</figcaption></figure>
+        <figure><a href="../downloads/floor-plan-to-walkthrough/blender-model.webp"><img src="../downloads/floor-plan-to-walkthrough/blender-model.webp" alt="Roofless Blender model seen from above with the route marked" loading="lazy"></a><figcaption>Blender layout with the camera route</figcaption></figure>
+      </div>
+
+      <h2 id="route">2. Draw one line</h2>
+      <p>Duplicate the floor plan at the same size and draw one continuous route through open doorways. Mark <strong>Start</strong> and <strong>End</strong>, and number the rooms in order. Upload the marked plan in the same chat.</p>
+      <div class="code"><pre>Use the marked route to animate one continuous walkthrough in the existing Blender model. Match the route to the floor plan and follow the numbered room order. Set the camera about 1.5 metres above the floor, ease through turns, and slow down in each room. Keep the camera level and check that it clears every wall, doorframe and piece of furniture. Keep the geometry unchanged.
+
+Return the updated .blend file and a rough MP4 of the camera view, with no cuts. Use [16:9 or 9:16] and tell me the duration. Export the actual first and last video frames as PNGs. If the route includes other rooms you want to style, export one frame from each of those rooms too. If you can’t open Blender here, return a script that I can run with the existing .blend open, plus the export instructions.</pre><button class="copy" type="button" aria-label="Copy camera animation prompt">Copy</button></div>
+      <p><strong>Check before moving on.</strong> Play the MP4 from start to finish. If the camera clips a wall or whips through a doorway, fix the route or timing in Blender before using the video as a reference.</p>
+
+      <div class="walkthrough-media walkthrough-pair">
+        <figure><a href="../downloads/floor-plan-to-walkthrough/camera-route.png"><img src="../downloads/floor-plan-to-walkthrough/camera-route.png" alt="Floor plan marked with the route to the study" loading="lazy"></a><figcaption>Marked floor plan</figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="../downloads/floor-plan-to-walkthrough/blender-start.webp" aria-label="Rough 12-second Blender driving video"><source src="../downloads/floor-plan-to-walkthrough/blender-camera-move.mp4" type="video/mp4"><a href="../downloads/floor-plan-to-walkthrough/blender-camera-move.mp4">Download video</a></video><figcaption>Rough Blender camera move</figcaption></figure>
+      </div>
+
+      <h2 id="stills">3. Lock each room as a still</h2>
+      <p>Start with the first and last Blender frames. Generate the entry hall still first. For the study, attach its Blender frame for composition and the finished entry hall still for style. The supplied Seedream 5.5 prompts repeat walnut panelling, oak herringbone, green velvet and rainy afternoon light across both views. For a longer route, repeat the same palette with a Blender frame from each additional room.</p>
+      <div class="walkthrough-media walkthrough-pair">
+        <figure><a href="../downloads/floor-plan-to-walkthrough/blender-start.webp"><img src="../downloads/floor-plan-to-walkthrough/blender-start.webp" alt="Simple Blender render facing the entry hall" loading="lazy"></a><figcaption>Entry hall · Blender reference</figcaption></figure>
+        <figure><a href="../downloads/floor-plan-to-walkthrough/still-start.webp"><img src="../downloads/floor-plan-to-walkthrough/still-start.webp" alt="Photorealistic entry hall with walnut panelling and warm lamps" loading="lazy"></a><figcaption>Entry hall · Seedream result</figcaption></figure>
+        <figure><a href="../downloads/floor-plan-to-walkthrough/blender-end.webp"><img src="../downloads/floor-plan-to-walkthrough/blender-end.webp" alt="Simple Blender render facing the study desk and window" loading="lazy"></a><figcaption>Study · Blender reference</figcaption></figure>
+        <figure><a href="../downloads/floor-plan-to-walkthrough/still-end.webp"><img src="../downloads/floor-plan-to-walkthrough/still-end.webp" alt="Photorealistic study with a desk facing a rain-lit window" loading="lazy"></a><figcaption>Study · Seedream result</figcaption></figure>
+      </div>
+      <details><summary>Original start still prompt</summary><p>In Seedream 5.5, use the Blender entry hall frame as the composition reference.</p><div class="code"><pre>Turn the attached white 3D line render into a real photograph of a real, built and lived-in house. The render is the exact blueprint: keep the same camera position, lens, perspective and framing, the same walls, ceiling height, door openings and window frames, and every piece of furniture in exactly the same place, size and shape. Do not add, remove or move walls, windows, doors or furniture, and do not invent extra rooms. Dress the architecture richly instead: no wall is left blank or flat, every wall carries the finishes, art, lights and objects described below. Replace the flat tan band outside the windows with a real landscape. View from the entry hall: a large framed mirror on the left wall, an opening into a study with a tall bookcase full of books, and on the right a wide opening into the great room and the dining table with pendant lamps. Interior style: 1970s collector&#x27;s mid-century. Book-matched walnut wall panelling, oak herringbone parquet, walnut shelving packed with books and records, forest-green velvet armchairs, burnt-orange and cream boucle seating, a bold geometric wool rug, brass and opal glass lamps, dark bronze window frames. Art and objects: a salon-style gallery wall of framed abstract paintings and black-and-white photographs, a large modernist tapestry, a sculptural ceramic lamp, a bar cart with crystal. Light: moody overcast afternoon with rain on the glass, warm pools of lamp light, deep rich shadows. Outside: a lush wet green garden. Cinematic editorial interior photograph in the spirit of Architectural Digest and Kinfolk: layered light, depth, atmosphere, rich contrast and colour. Shot on a full-frame camera with a 21 mm lens at 1.5 m eye height, straight verticals, true-to-life exposure, real material texture with natural imperfections, real shadows and reflections, subtle film grain. It must look like a photo of an existing home, not a 3D render, not CGI, not an illustration. No people, no text, no watermark.</pre><button class="copy" type="button" aria-label="Copy Original start still prompt">Copy</button></div></details>
+      <details><summary>Original end still prompt</summary><p>In Seedream 5.5, use the Blender study frame first and the finished entry hall still second.</p><div class="code"><pre>Turn the attached white 3D line render into a real photograph of a real, built and lived-in house. The render is the exact blueprint: keep the same camera position, lens, perspective and framing, the same walls, ceiling height, door openings and window frames, and every piece of furniture in exactly the same place, size and shape. Do not add, remove or move walls, windows, doors or furniture, and do not invent extra rooms. Dress the architecture richly instead: no wall is left blank or flat, every wall carries the finishes, art, lights and objects described below. Replace the flat tan band outside the windows with a real landscape. Study: a desk with an office chair in front of a large two-pane window, a tall potted plant in the left corner, a second window on the right wall, a rug under the desk. Interior style: 1970s collector&#x27;s mid-century. Book-matched walnut wall panelling, oak herringbone parquet, walnut shelving packed with books and records, forest-green velvet armchairs, burnt-orange and cream boucle seating, a bold geometric wool rug, brass and opal glass lamps, dark bronze window frames. Art and objects: a salon-style gallery wall of framed abstract paintings and black-and-white photographs, a large modernist tapestry, a sculptural ceramic lamp, a bar cart with crystal. Light: moody overcast afternoon with rain on the glass, warm pools of lamp light, deep rich shadows. Outside: a lush wet green garden. The second attached image is another photo of the same house: use it only to match materials, colours and light, not its composition. Cinematic editorial interior photograph in the spirit of Architectural Digest and Kinfolk: layered light, depth, atmosphere, rich contrast and colour. Shot on a full-frame camera with a 21 mm lens at 1.5 m eye height, straight verticals, true-to-life exposure, real material texture with natural imperfections, real shadows and reflections, subtle film grain. It must look like a photo of an existing home, not a 3D render, not CGI, not an illustration. No people, no text, no watermark.</pre><button class="copy" type="button" aria-label="Copy Original end still prompt">Copy</button></div></details>
+      <p><strong>Check before moving on.</strong> Compare the openings, furniture positions and framing with the Blender references. Check that the materials and light look consistent across both views.</p>
+
+      <h2 id="seedance">4. Generate the walkthrough with Seedance 2.5</h2>
+      <p>Ask Claude to open Higgsfield’s upload window. Upload the rough Blender MP4, the first room still and the last room still there, then wait for confirmation. A file attached only to the chat may still need to be uploaded through Higgsfield. <a class="inline" href="https://higgsfield.ai/enterprise-help-center/platform/integrations">Higgsfield upload instructions</a></p>
+      <div class="code"><pre>Use Higgsfield MCP to generate the finished walkthrough with Seedance 2.5. Use the Blender camera move as the driving video, the first room still as the start frame and the last room still as the end frame. Follow the camera path and keep the layout, materials and lighting consistent.
+
+Use a continuous shot with the same aspect ratio and room order as the Blender video. Keep the walls, doors and windows in place. Use the longest matching duration the tool supports up to the length of the Blender clip. Before submitting, confirm the model, mode and which uploaded file is assigned to each role. If the tool exposes video and image references together without dedicated start and end fields, label the images as opening and closing references in the generation prompt. If it can’t accept all three references together, tell me what’s available before generating. Return the finished MP4 or its download link.</pre><button class="copy" type="button" aria-label="Copy Seedance walkthrough prompt">Copy</button></div>
+      <details><summary>Original Seedance 2.5 video prompt</summary><p>Use this as the video generation prompt. The supplied example used omni_reference at 1080p for 12 seconds with the rough Blender video and both finished stills.</p><div class="code"><pre>Photorealistic continuous first-person walkthrough filmed inside a real house, one unbroken shot. The reference video is only a camera-motion guide: copy its camera path, speed and every turn exactly, but never show its white or grey 3D model look. Every frame, from the very first one, is real footage that looks exactly like the first image; the room geometry, walls, openings, windows and furniture positions stay as in the guide. Start exactly on the first image and end exactly on the last image. Smooth gimbal glide at 1.5 m eye height, 21 mm lens, level horizon; the camera slows down as it enters the last room and settles. Interior style: 1970s collector&#x27;s mid-century. Book-matched walnut wall panelling, oak herringbone parquet, walnut shelving packed with books and records, forest-green velvet armchairs, burnt-orange and cream boucle seating, a bold geometric wool rug, brass and opal glass lamps, dark bronze window frames. Art and objects: a salon-style gallery wall of framed abstract paintings and black-and-white photographs, a large modernist tapestry, a sculptural ceramic lamp, a bar cart with crystal. Light: moody overcast afternoon with rain on the glass, warm pools of lamp light, deep rich shadows. Outside: a lush wet green garden. Real camera footage with natural light, true-to-life materials and reflections, not CGI. Static interior: nothing moves except the camera, no people, no morphing walls, no new doors or furniture appearing, no cuts, no text.</pre><button class="copy" type="button" aria-label="Copy Original Seedance 2.5 video prompt">Copy</button></div></details>
+      <p><a class="inline" href="../downloads/floor-plan-to-walkthrough/original-prompts.txt" download>Download the original prompt pack ↓</a></p>
+      <p><strong>Check the final clip.</strong> Compare it with the rough MP4 at each doorway. If a room morphs or the camera takes a shortcut, split the Blender move at a clean transition and generate shorter clips with matching boundary stills. Review each clip before joining them.</p>
+      <p class="note">Seedance 2.5’s documented Reference-to-Video mode takes video and image references. In that mode the opening and closing images guide the result, so check the actual first and last frames. <a class="inline" href="https://open.higgsfield.ai/models/bytedance/seedance-2.5/reference-to-video/api-reference">Seedance 2.5 input reference</a></p>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </article>
+    <footer>
+      <span>© 2026 Sherlyn</span>
+      <div class="fl"><a href="../index.html#about">About</a><a href="../index.html#guides">Guides</a></div>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.copy').forEach(button => {
+      button.addEventListener('click', async () => {
+        const status = document.querySelector('.copy-status');
+        try {
+          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+          button.textContent = 'Copied';
+          status.textContent = button.getAttribute('aria-label').replace(/^Copy /, '') + ' copied.';
+          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+        } catch {
+          button.textContent = 'Select text';
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(button.previousElementSibling);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Copy was unavailable. The text is selected so you can copy it manually.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
