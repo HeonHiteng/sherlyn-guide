@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8ff">
 <meta name="color-scheme" content="light">
 <title>Build a brand-enquiry tracker · Sherlyn</title>
 <meta name="description" content="Collect enquiries in one place and draft replies without losing the details.">
-<link rel="stylesheet" href="../styles.css?v=lilac-1">
+<link rel="stylesheet" href="../styles.css?v=sparkle-1">
+<script defer src="../site.js?v=sparkle-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,6 +20,7 @@
       <div class="links">
         <a href="../index.html#about">About</a>
         <a href="../index.html#guides">Guides</a>
+        <a href="../resources.html">Resources</a>
         <a href="../learn.html">AI Vibe</a>
       </div>
     </nav>
@@ -26,6 +30,7 @@
     <article class="article hermes-guide">
       <a href="../index.html#guides" class="back">← All guides</a>
 <div class="tags"><span class="chip">Creator tools</span><span class="chip">Intermediate</span></div><h1>Build a brand-enquiry tracker</h1><p class="lede">Build a creator pipeline that captures deal terms, surfaces overdue follow-ups, and helps you draft replies.</p>
+      <div class="guide-cover"><img src="../images/covers/brand-enquiry-tracker.svg" alt="" width="960" height="480"></div>
 <div class="note">Use Google Forms, Google Sheets and an AI chat. Set up the pipeline with fictional campaigns before sharing your form.</div>
 <h2>1. Capture the details that affect a quote</h2><p>Create a Google Form with the fields below in order. Require the contact, brand, campaign goal and requested deliverables. Let brands write “Not decided” for commercial terms they’re still working on.</p><div class="code"><pre>Brand
 Contact email
@@ -50,26 +55,6 @@ Enquiry: [paste campaign fields]</pre><button class="copy" type="button" aria-la
       <div class="fl"><a href="../index.html#about">About</a><a href="../index.html#guides">Guides</a></div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll('.copy').forEach(button => {
-      button.addEventListener('click', async () => {
-        const status = document.querySelector('.copy-status');
-        try {
-          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-          button.textContent = 'Copied';
-          status.textContent = button.getAttribute('aria-label').replace(/^Copy /, '') + ' copied.';
-          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        } catch {
-          button.textContent = 'Select text';
-          const selection = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents(button.previousElementSibling);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          status.textContent = 'Copy was unavailable. The text is selected so you can copy it manually.';
-        }
-      });
-    });
-  </script>
+  <script src="../copy.js" defer></script>
 </body>
 </html>

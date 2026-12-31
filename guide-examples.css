@@ -9,3 +9,7 @@
 @media (max-width: 500px) {
   .worked-outcome th, .worked-outcome td { padding: 10px; }
 }
+.walkthrough-media video, .walkthrough-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .walkthrough-media figure { margin: 0; }
+  .walkthrough-media figcaption { margin-top: 6px; font-size: .9rem; }
+  .walkthrough-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 16px 0; }

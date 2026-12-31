@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8ff">
 <meta name="color-scheme" content="light">
 <title>Turn content analytics into a dashboard · Sherlyn</title>
 <meta name="description" content="Find which posts earn saves and shares—not just views.">
-<link rel="stylesheet" href="../styles.css?v=lilac-1">
+<link rel="stylesheet" href="../styles.css?v=sparkle-1">
+<script defer src="../site.js?v=sparkle-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,6 +20,7 @@
       <div class="links">
         <a href="../index.html#about">About</a>
         <a href="../index.html#guides">Guides</a>
+        <a href="../resources.html">Resources</a>
         <a href="../learn.html">AI Vibe</a>
       </div>
     </nav>
@@ -26,6 +30,7 @@
     <article class="article hermes-guide">
       <a href="../index.html#guides" class="back">← All guides</a>
 <div class="tags"><span class="chip">Creator tools</span><span class="chip">Intermediate</span></div><h1>Turn content analytics into a dashboard</h1><p class="lede">Build a Google Sheets dashboard that shows which posts reach more people and which earn more saves or shares per person reached.</p>
+      <div class="guide-cover"><img src="../images/covers/content-analytics-dashboard.svg" alt="" width="960" height="480"></div>
 <div class="note">Use Google Sheets and the fictional six-post CSV. By the end you’ll have a format summary, a post ranking, and one experiment to run next.</div>
 <h2>1. Import comparable posts</h2><p><a class="inline" href="../downloads/content-analytics.csv" download>Download the sample data ↓</a>. Import it into a sheet named Data. For your own export, use one platform at a time and measure every post over the same window, such as its first seven days. Keep one row per post. Leave unreported metrics blank and reserve zero for a reported zero.</p>
 <h2>2. Calculate post rates</h2><p>The sample puts reach through shares in columns C:G. Enter <strong>Engagement rate</strong>, <strong>Save rate</strong>, and <strong>Share rate</strong> in H1:J1. Paste the tab-separated formulas into H2:J2, fill down, and format as percentages.</p><div class="code"><pre>=IF(AND(ISNUMBER(C2),C2&gt;0,COUNT(D2:G2)=4),SUM(D2:G2)/C2,&quot;&quot;)	=IF(AND(ISNUMBER(C2),C2&gt;0,ISNUMBER(F2)),F2/C2,&quot;&quot;)	=IF(AND(ISNUMBER(C2),C2&gt;0,ISNUMBER(G2)),G2/C2,&quot;&quot;)</pre><button class="copy" type="button" aria-label="Copy post rate formulas">Copy</button></div>
@@ -41,26 +46,6 @@
       <div class="fl"><a href="../index.html#about">About</a><a href="../index.html#guides">Guides</a></div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll('.copy').forEach(button => {
-      button.addEventListener('click', async () => {
-        const status = document.querySelector('.copy-status');
-        try {
-          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-          button.textContent = 'Copied';
-          status.textContent = button.getAttribute('aria-label').replace(/^Copy /, '') + ' copied.';
-          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        } catch {
-          button.textContent = 'Select text';
-          const selection = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents(button.previousElementSibling);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          status.textContent = 'Copy was unavailable. The text is selected so you can copy it manually.';
-        }
-      });
-    });
-  </script>
+  <script src="../copy.js" defer></script>
 </body>
 </html>

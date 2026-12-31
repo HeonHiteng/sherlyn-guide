@@ -33,6 +33,16 @@
   }
 
   const cards = [...document.querySelectorAll('.card-visual')];
+  const filter = document.createElement('select');
+  filter.setAttribute('aria-label', 'Filter guides by topic');
+  const topics = cards.map(card => card.querySelector('.tags span').textContent.trim());
+  filter.add(new Option('All guides (' + cards.length + ')', ''));
+  [...new Set(topics)].sort().forEach(topic => filter.add(new Option(topic, topic)));
+  filter.onchange = () => cards.forEach((card, index) => {
+    card.hidden = Boolean(filter.value) && filter.value !== topics[index];
+  });
+  document.querySelector('.section-head').append(filter);
+
   cards.forEach(card => {
     let frame;
     const reset = () => {

@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8ff">
 <meta name="color-scheme" content="light">
 <title>Turn meeting notes into a task tracker · Sherlyn</title>
 <meta name="description" content="Pull out decisions, owners and deadlines. Flag what nobody agreed to.">
-<link rel="stylesheet" href="../styles.css?v=lilac-1">
-<link rel="stylesheet" href="../guide-examples.css?v=lilac-1">
+<link rel="stylesheet" href="../styles.css?v=sparkle-1">
+<link rel="stylesheet" href="../guide-examples.css?v=sparkle-1">
+<script defer src="../site.js?v=sparkle-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,6 +21,7 @@
       <div class="links">
         <a href="../index.html#about">About</a>
         <a href="../index.html#guides">Guides</a>
+        <a href="../resources.html">Resources</a>
         <a href="../learn.html">AI Vibe</a>
       </div>
     </nav>
@@ -28,6 +32,7 @@
       <a href="../index.html#guides" class="back">← All guides</a>
 <div class="tags"><span class="chip">Workflows</span><span class="chip">Worked example</span></div>
 <h1>Turn meeting notes into a task tracker</h1><p class="lede">Pull out decisions, owners and deadlines. Flag what nobody agreed to.</p>
+      <div class="guide-cover"><img src="../images/covers/meeting-to-task-tracker.svg" alt="" width="960" height="480"></div>
 <div class="note">What you need: an AI chat tool that accepts pasted text, plus a text editor or spreadsheet. Allow 20–40 minutes. No API or paid automation required; your chat tool’s usage limits apply.</div>
 <p><a class="btn btn-accent" href="#outcome">See the example ↓</a></p>
 <section id="outcome" class="worked-outcome"><div class="mono">What you’ll make</div><h2>Example outcome</h2><p>Worked example using the fictional practice file. This is a reference to compare against, not a live AI response. Wording can vary; facts and counts should match.</p><div class="connection-table" tabindex="0" role="region" aria-label="Worked example results"><table><thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due date</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Send first page draft</td><td>Leo</td><td>2026-11-25</td><td>Agreed</td><td>00:25</td></tr><tr><td>Review draft</td><td>Maya</td><td>2026-11-26</td><td>Agreed</td><td>00:45</td></tr><tr><td>Check mobile layout</td><td>Unassigned</td><td>Not agreed</td><td>Needs clarification</td><td>01:05</td></tr></tbody></table></div><p><a class="inline" href="../downloads/meeting-to-task-tracker/worked-example.csv" download>Download this example CSV ↓</a></p></section>
@@ -52,26 +57,6 @@
       <div class="fl"><a href="../index.html#about">About</a><a href="../index.html#guides">Guides</a></div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll('.copy').forEach(button => {
-      button.addEventListener('click', async () => {
-        const status = document.querySelector('.copy-status');
-        try {
-          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-          button.textContent = 'Copied';
-          status.textContent = button.getAttribute('aria-label').replace(/^Copy /, '') + ' copied.';
-          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        } catch {
-          button.textContent = 'Select text';
-          const selection = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents(button.previousElementSibling);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          status.textContent = 'Copy was unavailable. The text is selected so you can copy it manually.';
-        }
-      });
-    });
-  </script>
+  <script src="../copy.js" defer></script>
 </body>
 </html>

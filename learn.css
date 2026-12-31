@@ -80,3 +80,67 @@ legend { font-size: clamp(24px, 4vw, 32px); line-height: 1.25; letter-spacing: -
   .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .between { gap: 6px; }
 }
+
+/* The little companion reacts to visits and selections, then rests. */
+.sound-toggle { margin-left:auto; background:white; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 14px; border:1px solid var(--line); color:var(--accent); border-radius:24px; }
+.sound-toggle:hover { border-color:var(--accent); }
+.sound-toggle[aria-pressed=true] .mute,.sound-toggle[aria-pressed=false] .waves{display:none}
+.welcome-art,.result-art { background:radial-gradient(#fff9 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(140deg,#fbe0f0,#e4d7ff);position:relative }
+.welcome-art::after,.result-art::after {content:"";position:absolute;right:-7%;bottom:-7%;width:23%;aspect-ratio:1;background:url("images/portrait-heart.svg") center/contain no-repeat;filter:drop-shadow(1px 3px 2px #52247526)}
+.welcome-art::before,.result-art::before {content:"";position:absolute;right:-11%;top:-10%;width:19%;aspect-ratio:1;background:url("images/portrait-sparkles.svg") center/contain no-repeat}
+.style-mini {border:3px solid white;box-shadow:0 4px 0 #e8daf5;border-radius:20px}
+.quiz-panel {margin:16px auto 0; background:white; border:1px solid var(--line); border-radius:28px; padding:12px 32px 24px; box-shadow:0 7px 0 #eee5f9,0 20px 40px #7831900a}
+.section-title {justify-content:flex-start;gap:6px}
+.section-title .fine {margin-left:auto}
+.quiz-friend {width:76px;margin-left:-8px}
+.quiz-panel progress {position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.heart-trail {display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px;position:relative}
+.heart-trail::before {content:"";height:2px;position:absolute;background:var(--line);inset-inline:10px}
+.heart-trail span {display:grid;place-items:center;position:relative;background:white;color:#e6d8f4;width:28px;height:28px;font-size:21px;line-height:1}
+.heart-trail .filled {color:#e55997}
+.heart-trail .here {border-radius:50%;background:#ffe5f3;color:#bb2d74;box-shadow:0 0 0 3px #ffe5f3}
+.heart-trail .filled.here {background:#d44187;color:white}
+.answer{border-radius:18px;font-weight:610}
+.answer:focus-within{outline:none}
+.answer:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.answer:has(input:checked) {background:#f8edff;box-shadow:0 3px 0 #e1c7f6}
+.answer-letter{border-radius:12px;position:relative;background:#f0e4fc}
+.answer:nth-child(2) .answer-letter{background:#ffe4ef}
+.answer:nth-child(3) .answer-letter{background:#e1f7f2}
+.answer:nth-child(4) .answer-letter{background:#fff1d1}
+.answer input:checked + .answer-letter{background:var(--accent)}
+.answer:has(input:checked)::after {content:"";width:24px;flex:none;aspect-ratio:1;background:url("images/portrait-heart.svg") center/contain no-repeat;margin-left:auto}
+.vibe-bit {position:absolute;left:50%;top:50%;line-height:1;font-style:normal;pointer-events:none;z-index:3;font-size:18px}
+.result-art .vibe-bit {font-size:24px}
+.learn {overflow-wrap:anywhere}
+body:has(.learn){overflow-x:clip}
+@media(max-width:700px){
+ .quest-top{gap:6px;font-size:12px}
+ .sound-toggle{padding:6px 9px;gap:4px}
+ .quest-brand{gap:5px}
+ .quest-brand span{height:25px;width:25px;font-size:16px}
+ .quiz-panel{border:0;box-shadow:none;background:none;padding:0;margin:4px auto}
+ .quiz-friend {width:55px}
+ .heart-trail span {background:var(--bg)}
+ .heart-trail{margin-bottom:16px}
+ .answer-list{margin-top:16px;gap:10px}
+ .answer{padding:10px;min-height:56px}
+ .quiz-panel .actions{margin-top:16px}
+ .welcome-art::before,.result-art::before{right:-7%}
+}
+@media(max-width:365px){.quest-brand span{display:none}.quest-top{font-size:11px}}
+@media(prefers-reduced-motion:no-preference) {
+ .companion .blink,.companion .shimmer {transform-box:fill-box;transform-origin:center}
+ .companion .blink{animation:blink 2.25s 2}
+ .companion .shimmer{animation:twinkle 1.3s 3}
+ .welcome-art .companion,.result-art .companion {animation:bob 2s 2 ease-in-out}
+ .style-card:hover .companion,.answer input:checked + .answer-letter,.heart-trail .here {animation:bob .43s ease}
+ .quiz-panel fieldset {animation:arrive .28s ease-out}
+ .result-art {animation:unwrap .65s cubic-bezier(.25,1.6,.6,1)}
+ .answer,.style-mini {transition:transform .18s,background-color .18s,border-color .18s}
+ @media(hover:hover){.answer:hover{transform:translateY(-2px)}.style-card:hover .style-mini{transform:rotate(-3deg) translateY(-4px)}}
+}
+@keyframes blink {0%,38%,46%,100%{transform:scaleY(1)}42%{transform:scaleY(.06)}}
+@keyframes twinkle {50%{opacity:.45;transform:scale(.91)}}
+@keyframes arrive {from{opacity:.45;transform:translateY(8px)}}
+@keyframes unwrap {from{opacity:.3;transform:scale(.82) rotate(6deg)}}

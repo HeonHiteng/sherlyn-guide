@@ -2,20 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8ff">
 <meta name="color-scheme" content="light">
 <title>Connect WhatsApp to Claude · Sherlyn</title>
 <meta name="description" content="Set up WhatsApp MCP so Claude can search your chats, summarise group chats and draft replies, all running on your own computer.">
-<link rel="stylesheet" href="../styles.css?v=lilac-1">
+<link rel="stylesheet" href="../styles.css?v=sparkle-1">
+<script defer src="../site.js?v=sparkle-1"></script>
 </head>
 <body>
   <div class="wrap nav-shell">
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="../index.html" class="brand"><span class="avatar avatar-photo"><img src="../profile.jpg" alt="" width="36" height="36"></span>Sherlyn Heon</a>
       <div class="links">
         <a href="../index.html#about">About</a>
         <a href="../index.html#guides">Guides</a>
+        <a href="../resources.html">Resources</a>
         <a href="../learn.html">AI Vibe</a>
       </div>
     </nav>
@@ -27,6 +31,7 @@
       <div class="tags"><span class="chip">AI tools</span></div>
       <h1>Connect Claude to your WhatsApp</h1>
       <p class="lede">Let Claude look through your chats, catch you up on noisy group chats, spot messages you forgot to answer, and send replies when you say so.</p>
+      <div class="guide-cover"><img src="../images/covers/connect-whatsapp-to-claude.svg" alt="" width="960" height="480"></div>
 
       <div class="facts">
         <div class="fact">Tool<b>WhatsApp MCP (free, open source)</b></div>
@@ -36,7 +41,7 @@
 
       <div class="flow"><b>The short version:</b> ask Claude Code to install it → run the bridge and scan a QR code → restart Claude → start asking about your chats.</div>
 
-      <p style="margin-top:16px">WhatsApp MCP is built by Luke Harries. The source is on <a class="inline" href="https://github.com/lharries/whatsapp-mcp" target="_blank" rel="noopener">GitHub</a>. It runs entirely on your computer, so your messages don't leave your machine.</p>
+      <p>WhatsApp MCP is built by Luke Harries. The source is on <a class="inline" href="https://github.com/lharries/whatsapp-mcp" target="_blank" rel="noopener">GitHub</a>. It runs entirely on your computer, so your messages don't leave your machine.</p>
 
       <div class="toc">
         <a href="#need">What you need</a><a href="#s1">1 · Install</a><a href="#s2">2 · Link</a><a href="#s3">3 · Try it</a>
@@ -96,19 +101,13 @@ go run main.go</pre><button class="copy">Copy</button></div>
         <li><strong>Read before you send.</strong> Check every message before allowing <code>send_message</code>, especially in groups.</li>
       </ul>
       <p>To disconnect at any time: WhatsApp → Settings → Linked Devices → tap the device → <strong>Log Out</strong>.</p>
-    </article>
+    <p class="copy-status" role="status" aria-live="polite"></p></article>
 
     <footer>
       <span>© 2026 Sherlyn</span>
       <div class="fl"><a href="../index.html#guides">Guides</a><a href="../index.html#about">About</a><a href="mailto:hello@example.com">Email</a></div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
-      navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => {
-        b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
-      }).catch(() => {});
-    }));
-  </script>
+  <script src="../copy.js" defer></script>
 </body>
 </html>

@@ -2,19 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8ff">
 <meta name="color-scheme" content="light">
 <title>Turn a floor plan into a 3D walkthrough · Sherlyn</title>
 <meta name="description" content="Build a 3D house in Blender and turn it into a walkthrough using Claude, Higgsfield MCP and Seedance 2.5.">
-<link rel="stylesheet" href="../styles.css?v=lilac-1">
-<link rel="stylesheet" href="../guide-examples.css?v=lilac-1">
-<style>
-  .walkthrough-media video, .walkthrough-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
-  .walkthrough-media figure { margin: 0; }
-  .walkthrough-media figcaption { margin-top: 6px; font-size: .9rem; }
-  .walkthrough-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 16px 0; }
-</style>
+<link rel="stylesheet" href="../styles.css?v=sparkle-1">
+<link rel="stylesheet" href="../guide-examples.css?v=sparkle-1">
+
+<script defer src="../site.js?v=sparkle-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +22,7 @@
       <div class="links">
         <a href="../index.html#about">About</a>
         <a href="../index.html#guides">Guides</a>
+        <a href="../resources.html">Resources</a>
         <a href="../learn.html">AI Vibe</a>
       </div>
     </nav>
@@ -35,6 +34,7 @@
       <div class="tags"><span class="chip">Creator tools</span><span class="chip">Claude + Blender + Higgsfield</span></div>
       <h1>Turn a floor plan into a 3D walkthrough</h1>
       <p class="lede">Build the layout in Blender, draw the route you want to walk, and use that camera move to guide a finished video in Seedance 2.5.</p>
+      <div class="guide-cover"><img src="../images/covers/floor-plan-to-walkthrough.svg" alt="" width="960" height="480"></div>
 
       <section class="walkthrough-media" aria-labelledby="result">
         <h2 id="result">Watch the finished walkthrough</h2>
@@ -100,26 +100,6 @@ Use a continuous shot with the same aspect ratio and room order as the Blender v
       <div class="fl"><a href="../index.html#about">About</a><a href="../index.html#guides">Guides</a></div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll('.copy').forEach(button => {
-      button.addEventListener('click', async () => {
-        const status = document.querySelector('.copy-status');
-        try {
-          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-          button.textContent = 'Copied';
-          status.textContent = button.getAttribute('aria-label').replace(/^Copy /, '') + ' copied.';
-          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        } catch {
-          button.textContent = 'Select text';
-          const selection = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents(button.previousElementSibling);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          status.textContent = 'Copy was unavailable. The text is selected so you can copy it manually.';
-        }
-      });
-    });
-  </script>
+  <script src="../copy.js" defer></script>
 </body>
 </html>

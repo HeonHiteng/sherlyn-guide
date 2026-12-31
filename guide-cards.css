@@ -29,3 +29,7 @@
   .card h3 { font-size: 20px; }
   .card-foot { margin-top: 12px; }
 }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+.section-head select { font: 650 16px Manrope,system-ui,sans-serif; max-width: 56%; min-height: 44px; padding: 6px 10px; border: 1px solid #dfc9f4; color: var(--accent); border-radius: 14px; background: white; cursor: pointer; }
+.card[hidden] { display: none; }
+@media (max-width: 390px) { .section-head select { padding-inline: 5px; } }
