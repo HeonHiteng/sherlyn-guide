@@ -23,12 +23,12 @@
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    const sections = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting);
-      if (visible.length) setActive(visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0].target.id);
-    }, { rootMargin: '-10% 0px -35% 0px', threshold: [0, .15, .4] });
-    document.querySelectorAll('main > section[id]').forEach(section => sections.observe(section));
-    links.forEach(link => link.addEventListener('click', () => setActive(link.hash.slice(1))));
+    // The guide grid can be several screens tall. Track the end of the intro
+    // just below the sticky header instead of comparing section heights.
+    const sections = new IntersectionObserver(([intro]) => {
+      setActive(intro.isIntersecting ? 'about' : 'guides');
+    }, { rootMargin: '-112px 0px 0px' });
+    sections.observe(document.getElementById('about'));
     setActive(location.hash === '#guides' ? 'guides' : 'about');
   }
 
