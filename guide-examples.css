@@ -2,7 +2,7 @@
   margin-block: 32px;
   padding: clamp(14px, 3vw, 24px);
   border-radius: 14px;
-  background: var(--peach);
+  background: var(--lilac);
 }
 .worked-outcome h2 { margin: 6px 0 12px; }
 .worked-outcome .connection-table { margin-bottom: 12px; }
