@@ -95,7 +95,7 @@ footer a { display: inline-flex; align-items: center; }
   letter-spacing: -.055em; line-height: 1.1;
 }
 h1 em { font-style: normal; color: var(--accent); position: relative; }
-h1 em::after {
+.hero h1 em::after {
   content: ""; position: absolute; right: 0; bottom: -.06em;
   width: 62%; height: .22em; pointer-events: none;
   background: url("images/brush-underline.svg") center/100% 100% no-repeat;
@@ -237,7 +237,7 @@ code { padding: 2px 5px; border-radius: 5px; background: var(--lilac); font: .86
   filter: drop-shadow(0 1px 2px #5e227539);
 }
 .guide-cover { margin-block: 28px; overflow: hidden; border-radius: 20px; }
-.guide-cover img, .resource-preview img, .resource-hero img { width: 100%; height: auto; }
+.guide-cover img, .resource-preview img, .resource-hero img { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
 .ctas, .resource-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .ctas .btn-soft { background: white; color: var(--accent); border-color: #dfc9f4; }
 .ctas .btn-soft:hover { background: var(--lilac); }
@@ -265,31 +265,9 @@ code { padding: 2px 5px; border-radius: 5px; background: var(--lilac); font: .86
   .ctas .btn { padding-inline: 11px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .photo::after { animation: delight .78s .3s both cubic-bezier(.25,.8,.3,1.35); }
-  .hero em::after, .welcome-grid em::after { transform-origin: left; animation: underline .46s .45s both ease-out; }
-  .photo img, .btn, .brand img, .guide-cover img { transition: transform .3s, background-color .18s, box-shadow .2s; }
+  .hero em::after { transform-origin: left; animation: underline .38s .1s both ease-out; }
+  .btn { transition: transform .16s, background-color .16s, box-shadow .16s; }
   .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
-  @media (hover: hover) {
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .photo:hover img { transform: rotate(1deg) scale(1.02); }
-    .photo:hover::after { animation: bob .6s ease-in-out; }
-    .brand:hover img { transform: scale(1.09); }
-    .guide-cover:hover img { transform: scale(1.035); }
-  }
 }
 @keyframes underline { from { transform: scaleX(0); } }
-@keyframes delight { from { opacity: 0; transform: scale(.85) rotate(-4deg); } to { opacity: 1; transform: none; } }
-@keyframes bob { 45% { transform: translateY(-6px) rotate(3deg); } }
 @media print { .reading-rail { display: none; } }
-
-/* Let the cover art settle gently as it reaches the reading area. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .guide-cover img, .guide-thumbnail img, .resource-preview img {
-      animation: cover-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 95%;
-    }
-    @keyframes cover-in { from { scale: 1.055; } to { scale: 1; } }
-  }
-}

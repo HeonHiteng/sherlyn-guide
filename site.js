@@ -1,5 +1,4 @@
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const rail = document.createElement('div');
   rail.className = 'reading-rail';
   rail.setAttribute('aria-hidden', 'true');
@@ -20,25 +19,4 @@
   addEventListener('pageshow', refresh);
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
   measure();
-
-  // Only animate as a section enters. Reading and navigation never depend on this observer.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        if (!reduced.matches)
-          entry.target.animate?.(
-            [
-              { opacity: 0.5, transform: 'translateY(12px)' },
-              { opacity: 1, transform: 'none' },
-            ],
-            { duration: 420, easing: 'ease-out' },
-          );
-      }
-    });
-    document
-      .querySelectorAll('.guide-cover,.article h2,.resource-preview,.resource-hero')
-      .forEach((el) => observer.observe(el));
-  }
 })();

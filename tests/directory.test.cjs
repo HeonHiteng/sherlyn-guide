@@ -16,11 +16,12 @@ for(const {items} of data.categories){
 assert(urls.size);
 const home=read('index.html');
 for(const filename of fs.readdirSync(path.join(__dirname,'..','guides')).filter(n=>n.endsWith('.html'))){
-  const cover='images/covers/'+filename.replace('.html','.svg');
+  const cover='images/editorial/'+filename.replace('.html','.webp');
   assert(home.includes('href="guides/'+filename+'"') && home.includes('src="'+cover+'"'));
   const page=read('guides/'+filename);
   assert(page.includes('src="../'+cover+'"'));
-  assert(!/<script\b|\bhref\s*=/i.test(read(cover)));
+  const image = fs.readFileSync(path.join(__dirname,'..',cover));
+  assert.equal(image.toString('ascii',8,12),'WEBP');
   assert(page.includes("script-src 'self'") && !/<script>/i.test(page));
 }
 console.log('Verified secure link format, unique resources and consistent guide covers.');

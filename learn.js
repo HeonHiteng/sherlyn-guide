@@ -39,7 +39,7 @@
     if (muted || !window.Audio) return;
     const clip = sounds.get(cue) || new Audio('sounds/' + cue + '.mp3');
     sounds.set(cue, clip);
-    clip.volume = cue === 'reveal' ? 0.56 : 0.38;
+    clip.volume = cue === 'reveal' ? 0.38 : 0.24;
     clip.currentTime = 0;
     clip.play().catch(() => {});
   }
@@ -54,45 +54,16 @@
     if (muted) sounds.forEach((clip) => clip.pause());
     else play('start');
   }
-  function burst(anchor, large = false) {
-    if (!anchor?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const count = large ? 24 : 7;
-    for (let i = 0; i < count; i++) {
-      const bit = document.createElement('i');
-      bit.className = 'vibe-bit';
-      bit.setAttribute('aria-hidden', 'true');
-      bit.textContent = ['♥', '✦', '✧'][i % 3];
-      bit.style.color = ['#ef699e', '#aa61df', '#ec9b22', '#6099e9'][i % 4];
-      anchor.append(bit);
-      const angle = (2 * Math.PI * i) / count;
-      const distance = (large ? 130 : 34) * (1 + 0.33 * (i % 3));
-      const dx = Math.cos(angle) * distance,
-        dy = Math.sin(angle) * distance;
-      const motion = bit.animate(
-        [
-          { transform: 'scale(.3)', opacity: 0 },
-          { opacity: 1, offset: 0.16 },
-          {
-            transform:
-              'translate(' + dx + 'px,' + dy + 'px) rotate(' + (i % 2 ? 32 : -32) + 'deg) scale(1.2)',
-            opacity: 0,
-          },
-        ],
-        { duration: large ? 1150 : 580, delay: (i % 5) * 35, easing: 'ease-out' },
-      );
-      motion.oncancel = motion.onfinish = () => bit.remove();
-    }
-  }
   function button(label, action, primary = false, extra = '') {
     return `<button type="button" class="btn ${primary ? 'btn-accent' : 'btn-soft'}" data-action="${action}" ${extra}>${label}</button>`;
   }
   function character(type = 0, accessory = 'none') {
     const t = Q.styles[type];
-    return `<svg class="companion" viewBox="0 0 320 280" role="img" aria-label="${t.name} companion${accessory === 'none' ? '' : ', wearing ' + accessory}"><ellipse cx="160" cy="252" rx="86" ry="12" fill="#e4d5ef"/><circle cx="160" cy="134" r="116" fill="#f3eafa"/><path d="M90 152Q56 146 63 182Q67 198 89 188M230 152Q264 146 257 182Q253 198 231 188" fill="${t.color}"/><rect x="85" y="63" width="150" height="171" rx="62" fill="${t.color}"/><rect x="101" y="94" width="118" height="89" rx="33" fill="#fffaf4"/><ellipse cx="119" cy="150" rx="11" ry="6" fill="#f3b7c8"/><ellipse cx="202" cy="150" rx="11" ry="6" fill="#f3b7c8"/><g class="blink"><ellipse cx="133" cy="132" rx="7" ry="9" fill="#30223d"/><ellipse cx="188" cy="132" rx="7" ry="9" fill="#30223d"/><circle cx="135" cy="129" r="2.5" fill="white"/><circle cx="190" cy="129" r="2.5" fill="white"/></g><path class="shimmer" d="M48 71l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z M267 194l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#d7ac49"/><circle cx="263" cy="87" r="5" fill="#d7b8ed"/><path d="M147 152Q160 163 174 152" fill="none" stroke="#30223d" stroke-width="4" stroke-linecap="round"/><path d="M115 230v12M204 230v12" stroke="${t.color}" stroke-width="18" stroke-linecap="round"/><text x="160" y="213" text-anchor="middle" fill="white" font-size="26">${t.icon}</text><path d="M160 64V44" stroke="${t.color}" stroke-width="6"/><circle cx="160" cy="36" r="10" fill="${t.color}"/>${accessory === 'glasses' ? '<g fill="none" stroke="#392248" stroke-width="4"><circle cx="133" cy="135" r="19"/><circle cx="188" cy="135" r="19"/><path d="M152 132h17"/></g>' : accessory === 'scarf' ? '<path d="M96 184Q160 205 224 184L220 204Q160 219 100 204Z" fill="#ffe0a4"/><path d="M190 201v39l22-8-8-31" fill="#ffe0a4"/>' : accessory === 'halo' ? '<ellipse cx="160" cy="28" rx="56" ry="14" fill="none" stroke="#dca443" stroke-width="6"/>' : ''}${type === 0 ? '<g transform="translate(212 79) rotate(19)" stroke="#8e4279" stroke-width="3"><path d="M0 0Q-30 -26 -30 -6Q-31 18 0 3Q31 18 30 -6Q30 -26 0 0" fill="#ff9cbd"/><circle r="8" fill="#ffda78"/></g>' : ''}</svg>`;
+    return `<svg class="companion" viewBox="0 0 320 280" role="img" aria-label="${t.name} companion${accessory === 'none' ? '' : ', wearing ' + accessory}"><ellipse cx="160" cy="252" rx="86" ry="12" fill="#e4d5ef"/><circle cx="160" cy="134" r="116" fill="#f3eafa"/><path d="M90 152Q56 146 63 182Q67 198 89 188M230 152Q264 146 257 182Q253 198 231 188" fill="${t.color}"/><rect x="85" y="63" width="150" height="171" rx="62" fill="${t.color}"/><rect x="101" y="94" width="118" height="89" rx="33" fill="#fffaf4"/><ellipse cx="119" cy="150" rx="11" ry="6" fill="#f3b7c8"/><ellipse cx="202" cy="150" rx="11" ry="6" fill="#f3b7c8"/><g><ellipse cx="133" cy="132" rx="7" ry="9" fill="#30223d"/><ellipse cx="188" cy="132" rx="7" ry="9" fill="#30223d"/><circle cx="135" cy="129" r="2.5" fill="white"/><circle cx="190" cy="129" r="2.5" fill="white"/></g><path d="M48 71l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z M267 194l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#d7ac49"/><circle cx="263" cy="87" r="5" fill="#d7b8ed"/><path d="M147 152Q160 163 174 152" fill="none" stroke="#30223d" stroke-width="4" stroke-linecap="round"/><path d="M115 230v12M204 230v12" stroke="${t.color}" stroke-width="18" stroke-linecap="round"/><text x="160" y="213" text-anchor="middle" fill="white" font-size="26">${t.icon}</text><path d="M160 64V44" stroke="${t.color}" stroke-width="6"/><circle cx="160" cy="36" r="10" fill="${t.color}"/>${accessory === 'glasses' ? '<g fill="none" stroke="#392248" stroke-width="4"><circle cx="133" cy="135" r="19"/><circle cx="188" cy="135" r="19"/><path d="M152 132h17"/></g>' : accessory === 'scarf' ? '<path d="M96 184Q160 205 224 184L220 204Q160 219 100 204Z" fill="#ffe0a4"/><path d="M190 201v39l22-8-8-31" fill="#ffe0a4"/>' : accessory === 'halo' ? '<ellipse cx="160" cy="28" rx="56" ry="14" fill="none" stroke="#dca443" stroke-width="6"/>' : ''}${type === 0 ? '<g transform="translate(212 79) rotate(19)" stroke="#8e4279" stroke-width="3"><path d="M0 0Q-30 -26 -30 -6Q-31 18 0 3Q31 18 30 -6Q30 -26 0 0" fill="#ff9cbd"/><circle r="8" fill="#ffda78"/></g>' : ''}</svg>`;
   }
   function quiz() {
     const q = Q.questions[step];
-    return `<section class="panel quiz-panel"><div class="section-title"><div class="quiz-friend" aria-hidden="true">${character(step % 6, step % 2 ? 'glasses' : 'none')}</div><span class="eyebrow">Find your AI vibe</span><span class="fine">${step + 1} / ${Q.questions.length}</span></div><progress max="${Q.questions.length}" value="${state.quiz[step] === undefined ? step : step + 1}" aria-label="Questions completed"></progress><div class="heart-trail" aria-hidden="true">${Q.questions.map((_, i) => `<span class="${i < step ? 'filled' : i === step ? (state.quiz[step] === undefined ? 'here' : 'here filled') : ''}">♥</span>`).join('')}</div><fieldset><legend data-focus tabindex="-1">${q[0]}</legend><p class="fine">Pick A, B, C, or D. Go with your first instinct.</p><div class="answer-list">${q[1].map((a, i) => `<label class="answer"><input type="radio" name="quiz-answer" value="${i}" ${state.quiz[step] === i ? 'checked' : ''}><span class="answer-letter">${String.fromCharCode(65 + i)}</span><span>${a[0]}</span></label>`).join('')}</div></fieldset><div class="actions between">${button(step ? '← Back' : '← Introduction', 'back')}${button(step === Q.questions.length - 1 ? 'Reveal my vibe →' : 'Next →', 'next', true, state.quiz[step] === undefined ? 'disabled' : '')}</div><p class="fine">No wrong answers. Just you.</p></section>`;
+    return `<section class="panel quiz-panel"><div class="section-title"><span class="eyebrow">Find your AI vibe</span><span class="fine">${step + 1} / ${Q.questions.length}</span></div><progress max="${Q.questions.length}" value="${state.quiz[step] === undefined ? step : step + 1}" aria-label="Questions completed"></progress><fieldset><legend data-focus tabindex="-1">${q[0]}</legend><p class="fine">Pick A, B, C, or D. Go with your first instinct.</p><div class="answer-list">${q[1].map((a, i) => `<label class="answer"><input type="radio" name="quiz-answer" value="${i}" ${state.quiz[step] === i ? 'checked' : ''}><span class="answer-letter">${String.fromCharCode(65 + i)}</span><span>${a[0]}</span></label>`).join('')}</div></fieldset><div class="actions between">${button(step ? '← Back' : '← Introduction', 'back')}${button(step === Q.questions.length - 1 ? 'Reveal my vibe →' : 'Next →', 'next', true, state.quiz[step] === undefined ? 'disabled' : '')}</div><p class="fine">No wrong answers. Just you.</p></section>`;
   }
 
   function render(focus = true) {
@@ -143,7 +114,7 @@
       t = Q.styles[r.order[0]],
       second = r.secondary === null ? null : Q.styles[r.secondary],
       g = guides[r.order[0]];
-    return `<section class="panel result-grid"><div class="result-art">${character(r.order[0])}<span class="pill">Your vibe, not a fixed label</span></div><div><p class="eyebrow">${r.blend ? 'A blend of two good things' : 'Your AI vibe is'}</p><h1 data-focus tabindex="-1">${r.blend ? `${t.name} <span class="blend-plus">+</span> ${second.name}` : `The ${t.name}`}</h1>${second && !r.blend ? `<p class="secondary-style">With a ${second.name} streak.</p>` : ''}<p class="intro">${t.line}</p><div class="strengths">${t.strengths.map((s) => `<span>✦ ${s}</span>`).join('')}</div><p><b>One thing to try:</b> ${t.habit}</p><div class="actions">${button('Save my character card', 'download', true)}${button('Copy quiz link', 'share')}${button('Retake quiz', 'retake')}</div><p class="fine">Download an SVG image to keep or share.</p></div></section><section class="panel vibe-recommendation"><img src="images/covers/${g[2].replace('.html', '.svg')}" alt="" width="960" height="480"><div><p class="eyebrow">Your next experiment</p><h2>${g[0]}</h2><p>${g[1]}</p><a class="btn btn-accent" href="guides/${g[2]}">Try this guide ↗</a></div></section><details class="vibe-method"><summary>How your vibe is picked</summary><p>Each answer gives two points to one preference and one to another. A secondary style appears when it reaches at least 60% of your leading score and four points. Close scores (within two points) are shown as a blend. Exact ties use a fixed display order.</p><p>This is a playful quiz, not a validated assessment. Your preferences can change.</p></details>`;
+    return `<section class="panel result-grid"><div class="result-art">${character(r.order[0])}<span class="pill">Your vibe, not a fixed label</span></div><div><p class="eyebrow">${r.blend ? 'A blend of two good things' : 'Your AI vibe is'}</p><h1 data-focus tabindex="-1">${r.blend ? `${t.name} <span class="blend-plus">+</span> ${second.name}` : `The ${t.name}`}</h1>${second && !r.blend ? `<p class="secondary-style">With a ${second.name} streak.</p>` : ''}<p class="intro">${t.line}</p><div class="strengths">${t.strengths.map((s) => `<span>✦ ${s}</span>`).join('')}</div><p><b>One thing to try:</b> ${t.habit}</p><div class="actions">${button('Save my character card', 'download', true)}${button('Copy quiz link', 'share')}${button('Retake quiz', 'retake')}</div><p class="fine">Download an SVG image to keep or share.</p></div></section><section class="panel vibe-recommendation"><img src="images/editorial/${g[2].replace('.html', '.webp')}" alt="" width="960" height="480"><div><p class="eyebrow">Your next experiment</p><h2>${g[0]}</h2><p>${g[1]}</p><a class="btn btn-accent" href="guides/${g[2]}">Try this guide ↗</a></div></section><details class="vibe-method"><summary>How your vibe is picked</summary><p>Each answer gives two points to one preference and one to another. A secondary style appears when it reaches at least 60% of your leading score and four points. Close scores (within two points) are shown as a blend. Exact ties use a fixed display order.</p><p>This is a playful quiz, not a validated assessment. Your preferences can change.</p></details>`;
   }
   function action(name) {
     if (name === 'sound') {
@@ -176,7 +147,6 @@
     render();
     if (screen === 'result') {
       play('reveal');
-      burst(root.querySelector('.result-art'), true);
     } else if (name === 'start' || name === 'retake') play('start');
   }
   function bind() {
@@ -187,19 +157,6 @@
           state.quiz[step] = Number(el.value);
           save();
           play('select');
-          burst(el.nextElementSibling);
-          const friend = root.querySelector('.quiz-friend');
-          if (friend && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            friend.animate?.(
-              [
-                { transform: 'none' },
-                { transform: 'translateY(-8px) rotate(-10deg)' },
-                { transform: 'none' },
-              ],
-              { duration: 390 },
-            );
-          }
-          root.querySelector('.heart-trail .here')?.classList.add('filled');
           root.querySelector('progress').value = step + 1;
           root.querySelector('[data-action="next"]').disabled = false;
         }),

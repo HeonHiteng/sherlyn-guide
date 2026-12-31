@@ -1,7 +1,7 @@
 .library [hidden]{display:none}
 .resource-hero {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;padding-block:42px}
 .resource-hero h1 {font-size:clamp(38px,5vw,62px);margin-top:8px;letter-spacing:-.055em;font-weight:800}
-.resource-hero img {border:6px solid white;box-shadow:0 8px 22px #58278019;border-radius:22px;transform:rotate(2deg)}
+.resource-hero img {border-radius:18px}
 .audiences,.filters,.library-info,.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .audiences button,.filters > * {min-height:46px;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 16px;font:inherit;border-radius:14px}
 .audiences button{border-radius:32px;font-size:15px;font-weight:700}
@@ -19,7 +19,7 @@
 #results li:hover{border-color:var(--edge);box-shadow:0 6px 15px #6a31970c}
 #results a{display:flex;flex-direction:column;padding:22px;height:100%;border-radius:inherit;overflow-wrap:anywhere}
 #results button{position:absolute;top:8px;right:8px;border-radius:50%;font-size:24px;line-height:1;width:44px;height:44px;background:var(--bg);color:var(--accent)}
-#results button[aria-pressed=true]{background:#ffe3ee;color:#bc2665;animation:bob .34s ease-out}
+#results button[aria-pressed=true]{background:#ffe3ee;color:#bc2665;animation:save .2s ease-out}
 .topic{font-size:13px;font-weight:750;color:var(--accent);padding-right:34px}
 #results h2{font-size:20px;line-height:1.27;letter-spacing:-.03em;margin:14px 0 8px;text-wrap:pretty}
 #results a:hover h2{color:var(--accent)}
@@ -41,3 +41,4 @@
  .filters input{font-size:16px}
  #results{grid-template-columns:1fr;gap:12px}
 }
+@keyframes save { 45% {transform:scale(1.1)} }
